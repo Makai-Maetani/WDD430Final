@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Snake Plant",
+    "type": "Succulent",
+    "obtained": "2024-03-15",
+    "price": 24.99,
+    "water": "low",
+    "waterL": "2025-12-05",
+    "waterN": "2025-12-19",
+    "notes": "Hardy plant that thrives on neglect. Great for beginners."
+  },
+  {
+    "name": "Monstera Deliciosa",
+    "type": "Tropical",
+    "obtained": "2024-01-10",
+    "price": 39.95,
+    "water": "medium",
+    "waterL": "2025-12-03",
+    "waterN": "2025-12-10",
+    "notes": "Large leaves with natural holes. Prefers indirect light."
+  },
+  {
+    "name": "Boston Fern",
+    "type": "Fern",
+    "obtained": "2024-02-22",
+    "price": 18.50,
+    "water": "high",
+    "waterL": "2025-12-07",
+    "waterN": "2025-12-08",
+    "notes": "Loves humidity and moist soil. Bathroom-friendly plant."
+  }
+]

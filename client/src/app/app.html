@@ -1,0 +1,121 @@
+<div class="container">
+  <div class="title">Plant Database</div>
+  
+  <!-- Remove or simplify the debug line -->
+  <!-- <div style="color: yellow; margin: 10px 0;">
+    DEBUG: plants.length = {{ plants.length }}
+  </div> -->
+  
+  <div class="subtitle">
+    Total Plants: {{ plants.length }} | 
+    Total Cost: ${{ totalCost.toFixed(2) }}
+  </div>
+
+  <div *ngIf="plants.length === 0">
+    <p style="color: #ff6b6b; text-align: center;">
+      No plants found. Loading...
+    </p>
+  </div>
+
+  <!-- ADD PLANT BUTTON -->
+<button class="add-btn" (click)="showAddForm = true">+ Add Plant</button>
+
+<!-- POPUP BACKDROP -->
+<div class="popup-backdrop" *ngIf="showAddForm" (click)="closeAddForm()"></div>
+
+<!-- POPUP FORM -->
+<div class="popup-form" *ngIf="showAddForm">
+  <h2>Add New Plant</h2>
+
+  <form (ngSubmit)="addPlant()">
+
+    <label>Name:</label>
+    <input type="text" [(ngModel)]="newPlant.name" name="name" required>
+
+    <label>Type:</label>
+    <input type="text" [(ngModel)]="newPlant.type" name="type">
+
+    <label>Obtained:</label>
+    <input type="text" [(ngModel)]="newPlant.obtained" name="obtained">
+
+    <label>Price ($):</label>
+    <input type="number" [(ngModel)]="newPlant.price" name="price" required>
+
+    <label>Water Need:</label>
+    <select [(ngModel)]="newPlant.water" name="water" required>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <label>Notes:</label>
+    <textarea [(ngModel)]="newPlant.notes" name="notes" rows="4"></textarea>
+
+    <button class="submit-btn" type="submit">Add Plant</button>
+    <button class="cancel-btn" type="button" (click)="closeAddForm()">Cancel</button>
+  </form>
+</div>
+
+<!-- EDIT POPUP BACKDROP -->
+<div class="popup-backdrop" *ngIf="showEditForm" (click)="closeEditForm()"></div>
+
+<!-- EDIT POPUP FORM -->
+<div class="popup-form" *ngIf="showEditForm">
+  <h2>Edit Plant</h2>
+
+  <form (ngSubmit)="saveEdit()">
+
+    <label>Name:</label>
+    <input type="text" [(ngModel)]="editPlant.name" name="editName" required>
+
+    <label>Type:</label>
+    <input type="text" [(ngModel)]="editPlant.type" name="editType">
+
+    <label>Obtained:</label>
+    <input type="text" [(ngModel)]="editPlant.obtained" name="editObtained">
+
+    <label>Price ($):</label>
+    <input type="number" [(ngModel)]="editPlant.price" name="editPrice" required>
+
+    <label>Water Need:</label>
+    <select [(ngModel)]="editPlant.water" name="editWater">
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <label>Notes:</label>
+    <textarea [(ngModel)]="editPlant.notes" name="editNotes" rows="4"></textarea>
+
+    <button class="submit-btn" type="submit">Save Changes</button>
+    <button class="cancel-btn" type="button" (click)="closeEditForm()">Cancel</button>
+  </form>
+</div>
+
+
+  <div *ngFor="let plant of plants; let i = index" class="plant-card">
+
+    <h2>{{ plant.name }}</h2>
+    <p><strong>Type:</strong> {{ plant.type }}</p>
+    <p><strong>Obtained:</strong> {{ plant.obtained }}</p>
+    <p><strong>Price:</strong> ${{ plant.price }}</p>
+    <p><strong>Water Need:</strong> {{ plant.water }}</p>
+    <p><strong>Notes:</strong> {{ plant.notes }}</p>
+
+    <button class="edit-btn" (click)="openEditForm(i)">Edit</button>
+    <button class="delete-btn" (click)="deletePlant(i)">Delete</button>
+
+    <p>
+  <strong>Next Water Date:</strong> {{ plant.waterN | date:'mediumDate' }}
+    </p>
+    <p>
+      <strong>Status:</strong>
+      <span [style.color]="isOverdue(plant) ? 'red' : '#90ee90'">
+        {{ isOverdue(plant) ? 'Overdue' : 'Ok' }}
+      </span>
+    </p>
+    <button class="water-btn" (click)="waterPlant(i)">Water</button>
+
+
+  </div>
+</div>
